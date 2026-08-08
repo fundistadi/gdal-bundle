@@ -52,10 +52,10 @@ errors), the supervised process runner, and the typed `gdalinfo` service — all
 autowirable by class. Nothing else to configure.
 
 ```yaml
-# Optional — pin an install and tune the per-process timeout:
+# config/packages/fundi_stadi_gdal.yaml (optional — create it only to override)
 fundi_stadi_gdal:
     binary_dir: /opt/homebrew/bin   # default: search PATH
-    timeout: 3600                   # seconds
+    timeout: 3600                   # per-process seconds
 ```
 
 ## A taste
