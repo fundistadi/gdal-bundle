@@ -1,0 +1,58 @@
+{
+    "name": "fundistadi/gdal-bundle",
+    "description": "Typed Symfony services around the GDAL command-line tools: raster/vector inspection, warping and conversion — compiled binaries only, no Python.",
+    "type": "symfony-bundle",
+    "keywords": ["gdal", "ogr", "raster", "vector", "geospatial", "gis", "warp", "geotiff", "symfony"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ezekiel Mjema",
+            "homepage": "https://github.com/eemjema"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "symfony/framework-bundle": "^7.3 || ^8.0",
+        "symfony/process": "^7.3 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "FundiStadi\\GDALBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FundiStadi\\GDALBundle\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.2",
+        "phpunit/phpunit": "^13.2",
+        "symfony/yaml": "^7.3 || ^8.0"
+    },
+    "scripts": {
+        "cs:fix": "php-cs-fixer fix",
+        "cs:check": "php-cs-fixer fix --dry-run --diff",
+        "phpstan": "phpstan analyse --no-progress --memory-limit=1G",
+        "test": "phpunit",
+        "check": [
+            "@cs:check",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1-dev"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
